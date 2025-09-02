@@ -1,0 +1,16 @@
+<div class="container">
+  <h1>Lista de Tarefas</h1>
+
+  <div class="input-group">
+    <input [(ngModel)]="novaTarefa" placeholder="Nova tarefa..." />
+    <button (click)="adicionar()">Adicionar</button>
+  </div>
+
+  <ul>
+    <li *ngFor="let tarefa of tarefas">
+      <input type="checkbox" [(ngModel)]="tarefa.concluida" (change)="atualizar(tarefa)" />
+      <span [class.done]="tarefa.concluida">{{ tarefa.descricao }}</span>
+      <button (click)="deletar(tarefa.id!)">X</button>
+    </li>
+  </ul>
+</div>
